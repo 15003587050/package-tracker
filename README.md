@@ -45,7 +45,7 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/15003587050/package-tracker.git
+git clone https://github.com/codegowin-gqj/package-tracker.git
 cd package-tracker
 ```
 
