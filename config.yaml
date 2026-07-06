@@ -1,0 +1,93 @@
+# 快递追踪系统配置文件
+
+# 模型配置
+detection:
+  model: "yolov8n.pt"  # 模型选择: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  device: "cpu"        # 计算设备: cpu, cuda, mps
+  confidence: 0.3      # 检测置信度阈值 (0-1之间)
+  iou_threshold: 0.5   # 非极大值抑制的IOU阈值
+
+# OCR文字识别配置
+ocr:
+  use_gpu: false                    # 是否使用GPU加速OCR
+  language: "ch"                    # 语言设置: ch (中文), en (英文)
+  use_angle_cls: true               # 是否处理旋转文字
+  model_type: "ocr"                 # 模型类型
+  enable_async: true                # 是否启用后台异步处理
+  async_queue_size: 5               # 异步处理队列大小
+
+# 目标追踪配置
+tracking:
+  min_hits: 3                       # 确认新追踪所需的最小连续帧数
+  max_age: 30                       # 单个追踪丢失后最多保留的帧数
+  iou_threshold: 0.3                # 追踪关联的IOU阈值
+  track_buffer: 30                  # 追踪缓冲区大小
+
+# 快递号匹配配置
+matching:
+  fuzzy_threshold: 0.65             # 模糊匹配阈值 (0-1，越低越容易匹配)
+  allow_partial_match: true         # 是否允许部分字符串匹配
+  preprocessing:
+    remove_spaces: true             # 移除文字中的空格
+    remove_special_chars: true      # 移除特殊字符
+    lowercase: false                # 是否转为小写
+
+# 摄像头配置
+camera:
+  device_id: 0                      # 摄像头设备ID (0=默认摄像头)
+  width: 1280                       # 采集帧的宽度
+  height: 720                       # 采集帧的高度
+  fps: 30                          # 目标帧率
+  flip_horizontal: false            # 是否水平翻转
+  flip_vertical: false              # 是否竖直翻转
+  autofocus: true                   # 是否启用自动对焦
+  brightness: -1                    # 亮度调整 (-1 = 自动)
+  contrast: -1                      # 对比度调整 (-1 = 自动)
+
+# UI界面配置
+ui:
+  show_fps: true                    # 显示FPS计数器
+  show_debug: false                 # 显示调试信息
+  show_help: true                   # 显示键盘帮助提示
+  font_scale: 0.8                   # 字体大小
+  line_thickness: 2                 # 框线粗度
+  
+  # 颜色设置 (BGR格式)
+  colors:
+    matched: [0, 255, 0]            # 绿色 - 匹配的包裹
+    unmatched: [128, 128, 128]      # 灰色 - 未匹配的包裹
+    text_background: [200, 200, 200] # 浅灰 - 文字背景
+    text_matched: [255, 255, 255]   # 白色 - 匹配文字
+    text_unmatched: [0, 0, 0]       # 黑色 - 未匹配文字
+  
+  # 框样式
+  matched_box_thickness: 4          # 匹配框粗度（加粗显示）
+  unmatched_box_thickness: 1        # 未匹配框粗度（细线）
+
+# 视频输出配置
+video_output:
+  codec: "mp4v"                     # 视频编码格式
+  quality: 90                       # 视频质量 (1-100)
+  save_frames: false                # 是否保存单帧图像
+
+# 日志配置
+logging:
+  level: "INFO"                     # 日志级别: DEBUG, INFO, WARNING, ERROR
+  file: "logs/package_tracker.log"  # 日志文件保存路径
+  enable_file_logging: true         # 是否写入日志文件
+  console_logging: true             # 是否输出到控制台
+
+# 性能优化配置
+performance:
+  use_half_precision: false         # 是否使用FP16半精度 (仅GPU)
+  max_workers: 2                    # 最大处理线程数
+  batch_size: 1                     # 推理批处理大小
+  cache_models: true                # 是否缓存已加载的模型
+
+# 告警配置
+alerts:
+  enabled: false
+  sound_enabled: false              # 找到目标时是否发出声音
+  webhook_url: null                 # 找到时发送POST请求的URL
+  email_enabled: false              # 是否启用邮件通知
+  log_matches: true                 # 是否记录所有匹配事件
